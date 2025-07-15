@@ -1,6 +1,6 @@
 spring:
   application:
-        name: Websocket_Gateway
+        name: web_socket_service
   profiles:
     active: dev
   kafka:
