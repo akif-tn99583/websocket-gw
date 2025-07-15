@@ -1,8 +1,13 @@
 spring:
+  application:
+        name: Websocket_Gateway
+  profiles:
+    active: dev
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: ${SPRING_KAFKA_HOST:localhost}:${SPRING_KAFKA_PORT:9092}
     consumer:
-      group-id: websocket-gateway
-      auto-offset-reset: latest
-#    producer:
-#      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      group-id: ${SPRING_KAFKA_CONSUMER_GROUP_ID:test-group}
+      auto-offset-reset: earliest
+
+server:
+  port: 8092
