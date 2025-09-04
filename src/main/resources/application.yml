@@ -16,4 +16,4 @@ spring:
       properties:
         spring.json.trusted.packages: "*"
 server:
-  port: 8094
+  port: ${SPRING_SERVER_PORT:8094}
