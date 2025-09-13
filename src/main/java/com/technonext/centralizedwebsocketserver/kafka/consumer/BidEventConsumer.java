@@ -21,7 +21,7 @@ public class BidEventConsumer {
 
     @KafkaListener(topics = KafkaTopics.WEBSOCKET_BID_EVENTS)
     public void handleBidEvent(@Payload String eventJson) throws JsonProcessingException {
-        log.info("recevied {}", eventJson);
+        log.info("received {}", eventJson);
         BidNotificationEvent event = objectMapper.readValue(eventJson, BidNotificationEvent.class);
         log.info("Received bid event: {} for recipient: {}", event.getEventType(), event.getRecipient());
         webSocketService.sendToUser(event.getRecipient(), "/queue/bid", event);

@@ -15,14 +15,27 @@ public class WebSocketService {
     private final SimpMessagingTemplate messagingTemplate;
     private final ObjectMapper objectMapper;
 
+//    public void sendToUser(String username, String destination, Object payload) {
+//        try {
+//            // Convert to snake_case JSON and back to ensure proper formatting
+//            Object snakeCasePayload = convertToSnakeCase(payload);
+//            messagingTemplate.convertAndSendToUser(username, destination, snakeCasePayload);
+//            log.debug("Sent message to user {} at destination {}", username, destination);
+//        } catch (Exception e) {
+//            log.error("Failed to send message to user {} at destination {}", username, destination, e);
+//        }
+//    }
+
     public void sendToUser(String username, String destination, Object payload) {
         try {
-            // Convert to snake_case JSON and back to ensure proper formatting
+            // Create durable queue name: user.{username}.{destination}
+            String durableQueue = "/queue/user." + username + destination.replace("/queue/", ".");
+
             Object snakeCasePayload = convertToSnakeCase(payload);
-            messagingTemplate.convertAndSendToUser(username, destination, snakeCasePayload);
-            log.debug("Sent message to user {} at destination {}", username, destination);
+            messagingTemplate.convertAndSend(durableQueue, snakeCasePayload);
+            log.debug("Sent message to durable queue {} for user {}", durableQueue, username);
         } catch (Exception e) {
-            log.error("Failed to send message to user {} at destination {}", username, destination, e);
+            log.error("Failed to send message to durable queue for user {}", username, e);
         }
     }
 
