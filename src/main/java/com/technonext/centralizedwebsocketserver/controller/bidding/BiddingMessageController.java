@@ -1,4 +1,4 @@
-package com.technonext.centralizedwebsocketserver.controller;
+package com.technonext.centralizedwebsocketserver.controller.bidding;
 
 import com.technonext.centralizedwebsocketserver.kafka.producer.BiddingKafkaPublisherService;
 import com.technonext.centralizedwebsocketserver.model.dto.request.bidding.BidActionRequest;
