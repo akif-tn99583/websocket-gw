@@ -2,7 +2,7 @@ package com.technonext.centralizedwebsocketserver.kafka.consumer.bidding;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.technonext.centralizedwebsocketserver.constants.BiddingKafkaTopics;
+import com.technonext.centralizedwebsocketserver.constants.KafkaTopics;
 import com.technonext.centralizedwebsocketserver.model.kafka.event.bidding.SessionNotificationEvent;
 import com.technonext.centralizedwebsocketserver.service.WebSocketService;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +19,7 @@ public class SessionEventConsumer {
     private final WebSocketService webSocketService;
     private final ObjectMapper objectMapper;
 
-    @KafkaListener(topics = BiddingKafkaTopics.WEBSOCKET_SESSION_EVENTS)
+    @KafkaListener(topics = KafkaTopics.Bidding.WEBSOCKET_SESSION_EVENTS)
     public void handleSessionEvent(@Payload String eventJson) throws JsonProcessingException {
         log.info("received {}", eventJson);
         SessionNotificationEvent event = objectMapper.readValue(eventJson, SessionNotificationEvent.class);

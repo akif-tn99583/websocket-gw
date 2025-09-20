@@ -1,6 +1,6 @@
 package com.technonext.centralizedwebsocketserver.kafka.producer;
 
-import com.technonext.centralizedwebsocketserver.constants.BiddingKafkaTopics;
+import com.technonext.centralizedwebsocketserver.constants.KafkaTopics;
 
 import com.technonext.centralizedwebsocketserver.model.kafka.command.bidding.BidActionCommand;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +28,7 @@ public class BiddingKafkaPublisherService {
                     command.getBidId(), command.getParticipantId(), command.getRequest().getAction());
 
             CompletableFuture<SendResult<String, Object>> future =
-                    kafkaTemplate.send(BiddingKafkaTopics.BID_ACTION, command);
+                    kafkaTemplate.send(KafkaTopics.Bidding.BID_ACTION, command);
 
             future.whenComplete((result, ex) -> {
                 if (ex != null) {
