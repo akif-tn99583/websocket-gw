@@ -22,4 +22,7 @@ public class KafkaTopics {
         public static final String WEBSOCKET_BID_EVENTS = "ridesharing.websocket.bid.events";
         public static final String WEBSOCKET_ERROR_EVENTS = "ridesharing.websocket.error.events";
     }
+    public static final class Dae {
+        public static final String DRIVER_ON_OFF = "driver-on-off-topic";
+    }
 }

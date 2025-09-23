@@ -1,6 +1,6 @@
-package com.technonext.centralizedwebsocketserver.controller.bidding;
+package com.technonext.centralizedwebsocketserver.controller;
 
-import com.technonext.centralizedwebsocketserver.kafka.producer.BiddingKafkaPublisherService;
+import com.technonext.centralizedwebsocketserver.kafka.producer.BiddingKafkaPublisher;
 import com.technonext.centralizedwebsocketserver.model.dto.request.bidding.BidActionRequest;
 import com.technonext.centralizedwebsocketserver.model.kafka.command.bidding.BidActionCommand;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +15,7 @@ import org.springframework.stereotype.Controller;
 @Slf4j
 public class BiddingMessageController {
 
-    private final BiddingKafkaPublisherService biddingKafkaPublisherService;
+    private final BiddingKafkaPublisher biddingKafkaPublisher;
 
     /**
      * Handle bid actions from WebSocket clients
@@ -50,7 +50,7 @@ public class BiddingMessageController {
                     .build();
 
             // Publish to Kafka - this will be consumed by BidConsumer in bidding service
-            biddingKafkaPublisherService.publishBidAction(command);
+            biddingKafkaPublisher.publishBidAction(command);
 
             log.debug("Successfully published bid action to Kafka for bid: {}", bidId);
 

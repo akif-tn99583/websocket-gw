@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class BiddingKafkaPublisherService {
+public class BiddingKafkaPublisher {
 
     private final KafkaTemplate<String, Object> kafkaTemplate;
 
