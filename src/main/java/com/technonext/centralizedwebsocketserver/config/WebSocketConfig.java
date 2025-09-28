@@ -36,10 +36,12 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         config.enableStompBrokerRelay("/topic", "/queue")
                 .setRelayHost(relayHost)
                 .setRelayPort(relayPort)
+                .setClientLogin("admin")
+                .setClientPasscode("admin")
                 .setSystemLogin(systemLogin)
-                .setSystemPasscode(systemPasscode)
-                .setSystemHeartbeatSendInterval(20000)
-                .setSystemHeartbeatReceiveInterval(20000);
+                .setSystemPasscode(systemPasscode);
+//                .setSystemHeartbeatSendInterval(20000)
+//                .setSystemHeartbeatReceiveInterval(20000);
 
         // Application destination prefix (same as before)
         config.setApplicationDestinationPrefixes("/app");

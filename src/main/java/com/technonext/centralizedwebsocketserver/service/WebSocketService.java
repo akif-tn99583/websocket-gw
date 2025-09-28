@@ -20,7 +20,7 @@ public class WebSocketService {
             // Convert to snake_case JSON and back to ensure proper formatting
             Object snakeCasePayload = convertToSnakeCase(payload);
             messagingTemplate.convertAndSendToUser(username, destination, snakeCasePayload);
-            log.debug("Sent message to user {} at destination {}", username, destination);
+            log.info("Sent message to user {} at destination {}", username, destination);
         } catch (Exception e) {
             log.error("Failed to send message to user {} at destination {}", username, destination, e);
         }
