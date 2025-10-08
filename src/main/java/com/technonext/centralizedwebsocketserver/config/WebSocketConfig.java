@@ -12,15 +12,24 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void configureMessageBroker(MessageBrokerRegistry config) {
-        // Client can subscribe to /topic and /queue
-        config.enableSimpleBroker("/topic", "/queue", "/user");
+        // Use RabbitMQ as external STOMP broker
+        config.enableStompBrokerRelay("/topic", "/queue", "/exchange")
+                .setRelayHost("192.168.61.163")
+                .setRelayPort(61613)  // STOMP port
+                .setClientLogin("guest")
+                .setClientPasscode("guest")
+                .setSystemLogin("guest")
+                .setSystemPasscode("guest")
+                .setSystemHeartbeatSendInterval(5000)
+                .setSystemHeartbeatReceiveInterval(4000);
+
         config.setApplicationDestinationPrefixes("/app");
-        config.setUserDestinationPrefix("/user"); // required for convertAndSendToUser
+        config.setUserDestinationPrefix("/user");
     }
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        // WebSocket endpoint clients connect to
-        registry.addEndpoint("/ws").setAllowedOriginPatterns("*");
+        registry.addEndpoint("/ws")
+                .setAllowedOriginPatterns("*");
     }
 }

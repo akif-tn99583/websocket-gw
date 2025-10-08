@@ -17,3 +17,20 @@ spring:
         spring.json.trusted.packages: "*"
 server:
   port: ${SPRING_SERVER_PORT:8094}
+
+logging:
+  level:
+    # WebSocket & STOMP protocol logs
+    org.springframework.web.socket: DEBUG
+    org.springframework.messaging: DEBUG
+
+#    # Your application logs
+#    com.technonext.centralizedwebsocketserver: DEBUG
+
+    # Kafka logs
+    org.apache.kafka: INFO
+    org.springframework.kafka: DEBUG
+
+    # Connection & session tracking
+    org.springframework.web.socket.handler: TRACE
+    org.springframework.messaging.simp: TRACE
