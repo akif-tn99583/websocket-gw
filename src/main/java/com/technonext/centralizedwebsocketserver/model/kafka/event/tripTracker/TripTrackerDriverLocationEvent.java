@@ -35,7 +35,7 @@ public class TripTrackerDriverLocationEvent {
     private ServiceOption serviceOption;
 
     @JsonProperty("location_context")
-    private Map<String, String> locationContext;
+    private Map<String, Object> locationContext;
 
     @Data
     @Builder

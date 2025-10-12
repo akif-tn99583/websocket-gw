@@ -30,7 +30,8 @@ public class TripTrackerDriverLocationConsumer {
                 = objectMapper.readValue(eventJson, TripTrackerDriverLocationEvent.class);
 
         if (eligibleToSendLocation(tripTrackerDriverLocationEvent)) {
-            String tripId = tripTrackerDriverLocationEvent.getLocationContext().get("trip_id");
+            Object tripIdObj = tripTrackerDriverLocationEvent.getLocationContext().get("trip_id");
+            String tripId = tripIdObj != null ? tripIdObj.toString() : null;
 
             if (tripId != null) {
                 webSocketService.sendToTopic(
