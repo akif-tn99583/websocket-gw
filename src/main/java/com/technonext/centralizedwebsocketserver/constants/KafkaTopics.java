@@ -44,7 +44,7 @@ public final class KafkaTopics {
         private TripTracker() {}
 
         //Trip Tracker Service -> WebSocket Service (Events)
-        public static final String TRIP_TRACKER_STATUS_EVENTS = "ridesharing.websocket.trip.events.topic";
+        public static final String TRIP_TRACKER_STATUS_EVENTS = "ridesharing.trip.tracker.events.topic";
         //Location Receiver Service -> WebSocket Service (Events)
         public static final String TRIP_TRACKER_DRIVER_LOCATION_EVENTS = "ridesharing.websocket.trip.driver.location.events";
     }

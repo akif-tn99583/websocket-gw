@@ -7,6 +7,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Map;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -32,7 +34,8 @@ public class TripTrackerDriverLocationEvent {
     @JsonProperty("service_option")
     private ServiceOption serviceOption;
 
-    private LocationContext context;
+    @JsonProperty("location_context")
+    private Map<String, String> locationContext;
 
     @Data
     @Builder

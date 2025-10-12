@@ -30,10 +30,16 @@ public class TripTrackerDriverLocationConsumer {
                 = objectMapper.readValue(eventJson, TripTrackerDriverLocationEvent.class);
 
         if (eligibleToSendLocation(tripTrackerDriverLocationEvent)) {
-            webSocketService.sendToTopic(
-                    "/queue/trip/" + tripTrackerDriverLocationEvent.getContext().getTripId() + "/location",
-                    tripTrackerDriverLocationEvent
-            );
+            String tripId = tripTrackerDriverLocationEvent.getLocationContext().get("trip_id");
+
+            if (tripId != null) {
+                webSocketService.sendToTopic(
+                        "/queue/trip/" + tripId + "/location",
+                        tripTrackerDriverLocationEvent
+                );
+            } else {
+                log.warn("Trip ID missing in location context for event: {}", tripTrackerDriverLocationEvent);
+            }
         }
         log.info("sent trip tracker driver location event");
 
