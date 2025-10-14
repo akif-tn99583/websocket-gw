@@ -39,4 +39,13 @@ public final class KafkaTopics {
         // DAE -> WebSocket Service (Events)
         public static final String DRIVER_ON_OFF_TOPIC = "driver-on-off-topic";
     }
+
+    public static final class TripTracker {
+        private TripTracker() {}
+
+        //Trip Tracker Service -> WebSocket Service (Events)
+        public static final String TRIP_TRACKER_STATUS_EVENTS = "ridesharing.trip.tracker.events.topic";
+        //Location Receiver Service -> WebSocket Service (Events)
+        public static final String TRIP_TRACKER_DRIVER_LOCATION_EVENTS = "ridesharing.websocket.trip.driver.location.events";
+    }
 }
