@@ -13,9 +13,15 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void configureMessageBroker(MessageBrokerRegistry config) {
         // Client can subscribe to /topic and /queue
-        config.enableSimpleBroker("/topic", "/queue", "/user");
+        config.enableStompBrokerRelay("/topic", "/queue")
+                .setRelayHost("localhost")
+                .setRelayPort(61613)
+                .setClientLogin("guest")
+                .setClientPasscode("guest")
+                .setSystemLogin("guest")
+                .setSystemPasscode("guest");
         config.setApplicationDestinationPrefixes("/app");
-        config.setUserDestinationPrefix("/user"); // required for convertAndSendToUser
+        //config.setUserDestinationPrefix("/user"); // required for convertAndSendToUser
     }
 
     @Override

@@ -34,7 +34,7 @@ public class TripTrackerEventConsumer {
         log.info("Received trip tracker event for tripId: {}, for status: {}", tripTrackerStatusEvent.getTripId(),
                 tripTrackerStatusEvent.getTripStatus());
         // Send the event to the WebSocket recipient
-        webSocketService.sendToTopic("/queue/trip/" + tripTrackerStatusEvent.getTripId() + "/status", tripTrackerStatusEvent);
+        webSocketService.sendToTopic("/topic/trip." + tripTrackerStatusEvent.getTripId() + ".status", tripTrackerStatusEvent);
 
     }
 
