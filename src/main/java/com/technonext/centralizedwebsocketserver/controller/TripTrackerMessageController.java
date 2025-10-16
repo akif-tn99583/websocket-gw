@@ -18,7 +18,7 @@ public class TripTrackerMessageController {
     @MessageMapping("/trip/change-direction")
     public void handleTripDirection(@Payload TripDirectionChangeRequest tripDirectionChangeRequest) {
         log.info("Trip Direction Change Request " + tripDirectionChangeRequest);
-        webSocketService.sendToTopic("/queue/trip/" + tripDirectionChangeRequest.getTripId() + "/status",
+        webSocketService.sendToTopic("/topic/trip." + tripDirectionChangeRequest.getTripId() + ".status",
                 tripDirectionChangeRequest);
         log.info("Trip Direction Change Request sent to topic " + tripDirectionChangeRequest);
     }
