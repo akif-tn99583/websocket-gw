@@ -2,7 +2,7 @@ spring:
   application:
         name: web_socket_service
   profiles:
-    active: dev
+    active: staging
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_HOST:localhost}:${SPRING_KAFKA_PORT:9092}
     producer:
