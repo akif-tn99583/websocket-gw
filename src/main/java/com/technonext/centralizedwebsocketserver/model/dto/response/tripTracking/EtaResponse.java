@@ -11,6 +11,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class EtaResponse {
+    @JsonProperty("time_unit")
+    private String timeUnit;
+    @JsonProperty("distance_unit")
+    private String distanceUnit;
     @JsonProperty("pick_up_eta")
     private Integer pickUpEta;
     @JsonProperty("drop_off_eta")
