@@ -18,10 +18,10 @@ public class FinalFareResponseDTO {
     @JsonProperty("collection_amount")
     private Double collectionAmount;
 
-    @JsonProperty("appliedPromoCampId")
+    @JsonProperty("applied_promo_camp_id")
     private String appliedPromoCampId;
 
-    @JsonProperty("appliedPromoCode")
+    @JsonProperty("applied_promo_code")
     private String appliedPromoCode;
 
     @JsonProperty("driver")
@@ -41,7 +41,7 @@ public class FinalFareResponseDTO {
         @JsonProperty("earnings")
         private Section earnings;
 
-        @JsonProperty("finalCalculation")
+        @JsonProperty("final_calculation")
         private Section finalCalculation;
     }
 
@@ -50,7 +50,7 @@ public class FinalFareResponseDTO {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class User {
-        @JsonProperty("fareBreakdown")
+        @JsonProperty("fare_breakdown")
         private Section fareBreakdown;
     }
 
@@ -61,6 +61,10 @@ public class FinalFareResponseDTO {
     public static class Section {
         @JsonProperty("title")
         private String title;
+
+        @JsonProperty("final_pay")
+        private Item finalPay;
+
         @JsonProperty("items")
         private List<Item> items;
     }
@@ -75,6 +79,5 @@ public class FinalFareResponseDTO {
 
         @JsonProperty("amount")
         private BigDecimal amount;
-
     }
 }
