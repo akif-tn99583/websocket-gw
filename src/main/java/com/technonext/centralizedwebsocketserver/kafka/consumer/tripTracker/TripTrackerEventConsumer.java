@@ -25,8 +25,6 @@ public class TripTrackerEventConsumer {
         log.info("received {}", eventJson);
         TripTrackerStatusEvent tripTrackerStatusEvent = objectMapper.readValue(eventJson, TripTrackerStatusEvent.class);
 
-        //TripSubscriptionRequest tripSubscriptionRequest = getTripSubscriptionRequest(tripTrackerStatusEvent);
-
         log.info("sending trip tracker status event {}", tripTrackerStatusEvent);
         webSocketService.sendToUser(tripTrackerStatusEvent.getUserId(), "/queue/trip", tripTrackerStatusEvent);
         webSocketService.sendToUser(tripTrackerStatusEvent.getDriverId(), "/queue/trip", tripTrackerStatusEvent);
@@ -36,16 +34,6 @@ public class TripTrackerEventConsumer {
         // Send the event to the WebSocket recipient
         webSocketService.sendToTopic("/topic/trip." + tripTrackerStatusEvent.getTripId() + ".status", tripTrackerStatusEvent);
 
-    }
-
-    private static TripSubscriptionRequest getTripSubscriptionRequest(TripTrackerStatusEvent event) {
-        return TripSubscriptionRequest.builder()
-                .tripId(event.getTripId())
-                .tripRequestId(event.getTripRequestId())
-                .tripStatus(event.getTripStatus())
-                .userId(event.getUserId())
-                .driverId(event.getDriverId())
-                .build();
     }
 
 }
