@@ -23,6 +23,7 @@ public class BidEventConsumer {
     public void handleBidEvent(@Payload String eventJson) throws JsonProcessingException {
         log.info("received {}", eventJson);
         BidNotificationEvent event = objectMapper.readValue(eventJson, BidNotificationEvent.class);
+        log.info("Received bid event object: {}", event);
         log.info("Received bid event: {} for recipient: {}", event.getEventType(), event.getRecipient());
         webSocketService.sendToUser(event.getRecipient(), "/queue/bid", event);
     }

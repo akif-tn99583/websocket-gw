@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Gateway Metrics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2em;
+            color: #2c3e50;
+            font-weight: 300;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #27ae60;
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.error {
+            background: #e74c3c;
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-text {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.1em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-icon {
+            font-size: 1.5em;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .metric-value {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+
+        .metric-value.large {
+            font-size: 2.5em;
+            color: #3498db;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ecf0f1;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .progress-fill.warning {
+            background: linear-gradient(90deg, #f39c12 0%, #e67e22 100%);
+        }
+
+        .progress-fill.danger {
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .wide-card {
+            grid-column: 1 / -1;
+        }
+
+        .refresh-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #3498db;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        button.danger {
+            background: #e74c3c;
+        }
+
+        button.danger:hover {
+            background: #c0392b;
+        }
+
+        select {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .subscriptions-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .last-updated {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div>
+            <h1>📊 WebSocket Gateway Metrics</h1>
+        </div>
+        <div class="refresh-controls">
+            <select id="refreshInterval">
+                <option value="1000">1s refresh</option>
+                <option value="2000" selected>2s refresh</option>
+                <option value="5000">5s refresh</option>
+                <option value="10000">10s refresh</option>
+                <option value="0">Manual</option>
+            </select>
+            <button onclick="fetchMetrics()">Refresh Now</button>
+            <div class="status">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <span class="status-text" id="statusText">Connecting...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <!-- WebSocket Connections -->
+        <div class="card">
+            <div class="card-title">
+                <span class="card-icon">🔌</span>
+                Active Connections
+            </div>
+            <div class="metric-value large" id="activeConnections">-</div>
+            <div class="metric-row">
+                <span class="metric-label">Total Connected</span>
+                <span class="metric-value" id="totalConnections">-</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Total Disconnected</span>
+                <span class="metric-value" id="totalDisconnections">-</span>
+            </div>
+        </div>
+
+        <!-- Sessions & Subscriptions -->
+        <div class="card">
+            <div class="card-title">
+                <span class="card-icon">👥</span>
+                Sessions & Subscriptions
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Active Sessions</span>
+                <span class="metric-value" id="activeSessions">-</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Active Subscriptions</span>
+                <span class="metric-value" id="activeSubscriptions">-</span>
+            </div>
+        </div>
+
+        <!-- JVM Memory -->
+        <div class="card">
+            <div class="card-title">
+                <span class="card-icon">💾</span>
+                JVM Heap Memory
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Used / Max</span>
+                <span class="metric-value" id="heapMemory">-</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="heapProgress"></div>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Usage</span>
+                <span class="metric-value" id="heapPercent">-</span>
+            </div>
+        </div>
+
+        <!-- Threads -->
+        <div class="card">
+            <div class="card-title">
+                <span class="card-icon">🧵</span>
+                Threads
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Thread Count</span>
+                <span class="metric-value" id="threadCount">-</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Peak Threads</span>
+                <span class="metric-value" id="peakThreadCount">-</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Daemon Threads</span>
+                <span class="metric-value" id="daemonThreadCount">-</span>
+            </div>
+        </div>
+
+        <!-- System -->
+        <div class="card">
+            <div class="card-title">
+                <span class="card-icon">🖥️</span>
+                System
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">CPU Cores</span>
+                <span class="metric-value" id="availableProcessors">-</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Process CPU Load</span>
+                <span class="metric-value" id="processCpuLoad">-</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">System CPU Load</span>
+                <span class="metric-value" id="systemCpuLoad">-</span>
+            </div>
+        </div>
+
+        <!-- System Memory -->
+        <div class="card">
+            <div class="card-title">
+                <span class="card-icon">📈</span>
+                System Memory
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Total Physical</span>
+                <span class="metric-value" id="totalPhysicalMemory">-</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Free Physical</span>
+                <span class="metric-value" id="freePhysicalMemory">-</span>
+            </div>
+        </div>
+
+        <!-- Subscriptions by Destination -->
+        <div class="card wide-card">
+            <div class="card-title">
+                <span class="card-icon">📡</span>
+                Subscriptions by Destination
+            </div>
+            <div class="subscriptions-list" id="subscriptionsList">
+                <div class="metric-row">
+                    <span class="metric-label">No active subscriptions</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="last-updated">
+        Last updated: <span id="lastUpdated">Never</span>
+    </div>
+</div>
+
+<script>
+    const API_BASE = 'http://localhost:8094/api/metrics';
+    let refreshTimer = null;
+
+    async function fetchMetrics() {
+        try {
+            const response = await fetch(API_BASE);
+            const data = await response.json();
+
+            updateUI(data);
+            updateStatus(true);
+
+        } catch (error) {
+            console.error('Failed to fetch metrics:', error);
+            updateStatus(false);
+        }
+    }
+
+    function updateUI(data) {
+        // WebSocket metrics
+        const ws = data.websocket;
+        document.getElementById('activeConnections').textContent = ws.activeConnections || 0;
+        document.getElementById('totalConnections').textContent = ws.totalConnections || 0;
+        document.getElementById('totalDisconnections').textContent = ws.totalDisconnections || 0;
+        document.getElementById('activeSessions').textContent = ws.activeSessions || 0;
+        document.getElementById('activeSubscriptions').textContent = ws.activeSubscriptions || 0;
+
+        // JVM metrics
+        const jvm = data.jvm;
+        document.getElementById('heapMemory').textContent =
+            `${jvm.heapMemoryUsed} / ${jvm.heapMemoryMax}`;
+        document.getElementById('heapPercent').textContent =
+            `${jvm.heapMemoryUsedPercent.toFixed(1)}%`;
+
+        const heapProgress = document.getElementById('heapProgress');
+        heapProgress.style.width = `${jvm.heapMemoryUsedPercent}%`;
+        heapProgress.className = 'progress-fill';
+        if (jvm.heapMemoryUsedPercent > 80) {
+            heapProgress.classList.add('danger');
+        } else if (jvm.heapMemoryUsedPercent > 60) {
+            heapProgress.classList.add('warning');
+        }
+
+        document.getElementById('threadCount').textContent = jvm.threadCount;
+        document.getElementById('peakThreadCount').textContent = jvm.peakThreadCount;
+        document.getElementById('daemonThreadCount').textContent = jvm.daemonThreadCount;
+
+        // System metrics
+        const sys = data.system;
+        document.getElementById('availableProcessors').textContent = sys.availableProcessors;
+        document.getElementById('processCpuLoad').textContent = sys.processCpuLoad || 'N/A';
+        document.getElementById('systemCpuLoad').textContent = sys.systemCpuLoad || 'N/A';
+        document.getElementById('totalPhysicalMemory').textContent = sys.totalPhysicalMemory || 'N/A';
+        document.getElementById('freePhysicalMemory').textContent = sys.freePhysicalMemory || 'N/A';
+
+        // Subscriptions by destination
+        const subsList = document.getElementById('subscriptionsList');
+        const subs = ws.subscriptionsByDestination;
+
+        if (subs && Object.keys(subs).length > 0) {
+            subsList.innerHTML = '';
+            Object.entries(subs).forEach(([dest, count]) => {
+                const row = document.createElement('div');
+                row.className = 'metric-row';
+                row.innerHTML = `
+                        <span class="metric-label">${dest}</span>
+                        <span class="metric-value">${count}</span>
+                    `;
+                subsList.appendChild(row);
+            });
+        } else {
+            subsList.innerHTML = '<div class="metric-row"><span class="metric-label">No active subscriptions</span></div>';
+        }
+
+        // Last updated
+        document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
+    }
+
+    function updateStatus(isConnected) {
+        const indicator = document.getElementById('statusIndicator');
+        const text = document.getElementById('statusText');
+
+        if (isConnected) {
+            indicator.className = 'status-indicator';
+            text.textContent = 'Connected';
+        } else {
+            indicator.className = 'status-indicator error';
+            text.textContent = 'Connection Error';
+        }
+    }
+
+    function startAutoRefresh() {
+        const interval = parseInt(document.getElementById('refreshInterval').value);
+
+        if (refreshTimer) {
+            clearInterval(refreshTimer);
+            refreshTimer = null;
+        }
+
+        if (interval > 0) {
+            refreshTimer = setInterval(fetchMetrics, interval);
+        }
+    }
+
+    // Event listeners
+    document.getElementById('refreshInterval').addEventListener('change', startAutoRefresh);
+
+    // Initial load
+    fetchMetrics();
+    startAutoRefresh();
+</script>
+</body>
+</html>

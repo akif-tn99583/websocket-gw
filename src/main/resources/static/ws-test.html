@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket STOMP Load Tester</title>
+
+    <!-- STOMP.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2em;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .controls {
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .start-btn {
+            background: #27ae60;
+            color: white;
+        }
+
+        .start-btn:hover:not(:disabled) {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+
+        .stop-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .stop-btn:hover:not(:disabled) {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .stats {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .console {
+            padding: 20px 30px 30px;
+            max-height: 400px;
+            overflow-y: auto;
+            background: #2c3e50;
+            color: #ecf0f1;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        .console-line {
+            margin-bottom: 4px;
+            padding: 4px;
+        }
+
+        .console-line.success {
+            color: #2ecc71;
+        }
+
+        .console-line.error {
+            color: #e74c3c;
+        }
+
+        .console-line.info {
+            color: #3498db;
+        }
+
+        .console-line.warning {
+            color: #f39c12;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #ecf0f1;
+            margin-top: 20px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            color: #1976d2;
+            margin-bottom: 8px;
+        }
+
+        .info-box-content {
+            color: #424242;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🔌 WebSocket STOMP Load Tester</h1>
+        <p class="subtitle">Using Stomp.over(WebSocket) - Same as your client app</p>
+    </div>
+
+    <div class="controls">
+        <div class="info-box">
+            <div class="info-box-title">📋 What This Tests:</div>
+            <div class="info-box-content">
+                • Creates WebSocket connections using <strong>Stomp.over(WebSocket)</strong><br>
+                • Connects to: <strong>/ws</strong> endpoint<br>
+                • Subscribes to: <strong>/user/queue/bid</strong><br>
+                • Measures: max concurrent connections your server can handle
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="wsUrl">WebSocket URL</label>
+            <input type="text" id="wsUrl" value="ws://192.168.169.130/websocket-api/ws" placeholder="ws://192.168.169.130/websocket-api/ws">
+        </div>
+
+        <div class="form-group">
+            <label for="connections">Number of Connections</label>
+            <input type="number" id="connections" value="100" min="1" max="10000">
+        </div>
+
+        <div class="form-group">
+            <label for="batchSize">Batch Size (connections at once)</label>
+            <input type="number" id="batchSize" value="50" min="1" max="500">
+        </div>
+
+        <div class="form-group">
+            <label for="batchDelay">Batch Delay (ms)</label>
+            <input type="number" id="batchDelay" value="1000" min="0" max="10000">
+        </div>
+
+        <div class="form-group">
+            <label for="duration">Test Duration (seconds)</label>
+            <input type="number" id="duration" value="60" min="1" max="3600">
+        </div>
+
+        <div class="button-group">
+            <button class="start-btn" id="startBtn">Start Load Test</button>
+            <button class="stop-btn" id="stopBtn" disabled>Stop Test</button>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-label">✅ Connected</div>
+            <div class="stat-value" id="connectedCount">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">❌ Failed</div>
+            <div class="stat-value" id="failedCount">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">📨 Messages</div>
+            <div class="stat-value" id="messagesCount">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">⏱️ Elapsed</div>
+            <div class="stat-value" id="elapsedTime">0s</div>
+        </div>
+    </div>
+
+    <div class="console" id="console"></div>
+</div>
+
+<script>
+    class StompClient {
+        constructor(id, url) {
+            this.id = id;
+            this.url = url;
+            this.socket = null;
+            this.stompClient = null;
+            this.connected = false;
+            this.messagesReceived = 0;
+            this.subscription = null;
+        }
+
+        connect() {
+            return new Promise((resolve) => {
+                try {
+                    // Create WebSocket exactly like your app
+                    this.socket = new WebSocket(this.url);
+
+                    // Wrap with STOMP
+                    this.stompClient = Stomp.over(this.socket);
+
+                    // Disable debug logging for performance
+                    this.stompClient.debug = null;
+
+                    const timeout = setTimeout(() => {
+                        if (!this.connected) {
+                            this.disconnect();
+                            resolve(false);
+                        }
+                    }, 5000);
+
+                    // Connect to STOMP
+                    this.stompClient.connect(
+                        {},  // headers
+                        // Success callback
+                        (frame) => {
+                            clearTimeout(timeout);
+                            this.connected = true;
+
+                            // Subscribe to user queue for bid events
+                            this.subscription = this.stompClient.subscribe(
+                                '/user/queue/bid',
+                                (message) => {
+                                    this.messagesReceived++;
+                                    updateStats();
+                                }
+                            );
+
+                            resolve(true);
+                        },
+                        // Error callback
+                        (error) => {
+                            clearTimeout(timeout);
+                            resolve(false);
+                        }
+                    );
+
+                } catch (e) {
+                    resolve(false);
+                }
+            });
+        }
+
+        disconnect() {
+            if (this.stompClient && this.connected) {
+                try {
+                    if (this.subscription) {
+                        this.subscription.unsubscribe();
+                    }
+                    this.stompClient.disconnect();
+                } catch (e) {
+                    // Ignore
+                }
+            }
+            this.connected = false;
+        }
+
+        isConnected() {
+            return this.connected && this.stompClient && this.stompClient.connected;
+        }
+    }
+
+    let clients = [];
+    let isRunning = false;
+    let startTime = null;
+    let timerInterval = null;
+
+    function log(message, type = 'info') {
+        const consoleEl = document.getElementById('console');
+        const line = document.createElement('div');
+        line.className = `console-line ${type}`;
+        const timestamp = new Date().toLocaleTimeString();
+        line.textContent = `[${timestamp}] ${message}`;
+        consoleEl.appendChild(line);
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+
+    function updateStats() {
+        const connected = clients.filter(c => c.isConnected()).length;
+        const failed = clients.length - connected;
+        const messages = clients.reduce((sum, c) => sum + c.messagesReceived, 0);
+
+        document.getElementById('connectedCount').textContent = connected;
+        document.getElementById('failedCount').textContent = failed;
+        document.getElementById('messagesCount').textContent = messages;
+    }
+
+    function sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function startTest() {
+        const url = document.getElementById('wsUrl').value;
+        const numConnections = parseInt(document.getElementById('connections').value);
+        const batchSize = parseInt(document.getElementById('batchSize').value);
+        const batchDelay = parseInt(document.getElementById('batchDelay').value);
+        const duration = parseInt(document.getElementById('duration').value);
+
+        isRunning = true;
+        clients = [];
+        startTime = Date.now();
+
+        document.getElementById('startBtn').disabled = true;
+        document.getElementById('stopBtn').disabled = false;
+
+        log(`Starting load test: ${numConnections} connections`, 'info');
+        log(`Target: ${url}`, 'info');
+        log(`Using Stomp.over(WebSocket)`, 'info');
+
+        // Update timer
+        timerInterval = setInterval(() => {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            document.getElementById('elapsedTime').textContent = `${elapsed}s`;
+        }, 1000);
+
+        // Create connections in batches
+        for (let i = 0; i < numConnections && isRunning; i += batchSize) {
+            const batchEnd = Math.min(i + batchSize, numConnections);
+            const batch = [];
+
+            log(`Creating batch ${Math.floor(i / batchSize) + 1}: clients ${i + 1} to ${batchEnd}`, 'info');
+
+            for (let j = i; j < batchEnd; j++) {
+                const client = new StompClient(j, url);
+                clients.push(client);
+                batch.push(client.connect());
+            }
+
+            await Promise.all(batch);
+            updateStats();
+
+            const progress = (batchEnd / numConnections) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+
+            const connected = clients.filter(c => c.isConnected()).length;
+            log(`Batch complete. Total connected: ${connected}/${batchEnd}`, 'success');
+
+            if (batchEnd < numConnections && isRunning) {
+                await sleep(batchDelay);
+            }
+        }
+
+        const connected = clients.filter(c => c.isConnected()).length;
+        const failed = clients.length - connected;
+
+        log(`Connection phase complete!`, connected === numConnections ? 'success' : 'warning');
+        log(`✅ Connected: ${connected}/${numConnections}`, 'success');
+        log(`❌ Failed: ${failed}/${numConnections}`, failed > 0 ? 'error' : 'info');
+
+        // Hold connections
+        if (isRunning && connected > 0) {
+            log(`Holding ${connected} connections for ${duration} seconds...`, 'info');
+            await sleep(duration * 1000);
+        }
+
+        // Results
+        if (isRunning) {
+            const totalMessages = clients.reduce((sum, c) => sum + c.messagesReceived, 0);
+            const activeConnections = clients.filter(c => c.isConnected()).length;
+
+            log(`═══════════════════════════════════════`, 'info');
+            log(`Test Complete!`, 'success');
+            log(`═══════════════════════════════════════`, 'info');
+            log(`Total connections attempted: ${numConnections}`, 'info');
+            log(`Successful connections: ${connected}`, 'success');
+            log(`Active at end: ${activeConnections}`, 'info');
+            log(`Failed connections: ${failed}`, failed > 0 ? 'error' : 'info');
+            log(`Success rate: ${((connected / numConnections) * 100).toFixed(1)}%`, 'info');
+            log(`Total messages received: ${totalMessages}`, 'info');
+            log(`Avg messages per client: ${(totalMessages / connected).toFixed(1)}`, 'info');
+            log(`═══════════════════════════════════════`, 'info');
+        }
+
+        stopTest();
+    }
+
+    function stopTest() {
+        isRunning = false;
+
+        if (timerInterval) {
+            clearInterval(timerInterval);
+        }
+
+        log('Disconnecting all clients...', 'warning');
+        clients.forEach(c => c.disconnect());
+
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('stopBtn').disabled = true;
+        document.getElementById('progressBar').style.width = '100%';
+
+        log('Test stopped', 'warning');
+    }
+
+    document.getElementById('startBtn').addEventListener('click', startTest);
+    document.getElementById('stopBtn').addEventListener('click', stopTest);
+
+    log('Load tester ready. Using Stomp.over(WebSocket)', 'success');
+    log('Configure settings and click "Start Load Test"', 'info');
+</script>
+</body>
+</html>
