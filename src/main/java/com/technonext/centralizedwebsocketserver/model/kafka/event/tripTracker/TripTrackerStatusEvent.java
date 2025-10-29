@@ -2,7 +2,9 @@ package com.technonext.centralizedwebsocketserver.model.kafka.event.tripTracker;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.technonext.centralizedwebsocketserver.model.dto.response.tripTracking.EtaResponse;
+import com.technonext.centralizedwebsocketserver.model.dto.response.tripTracking.FinalFareResponseDTO;
 import com.technonext.centralizedwebsocketserver.model.dto.response.tripTracking.PolylineResponseDTO;
+import com.technonext.centralizedwebsocketserver.model.dto.response.tripTracking.VehicleDTO;
 import com.technonext.centralizedwebsocketserver.model.enums.tripTracker.TripStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -30,5 +32,11 @@ public class TripTrackerStatusEvent {
     private EtaResponse eta;
     @JsonProperty("polyline")
     private PolylineResponseDTO polyline;
+    @JsonProperty("assigned_vehicle")
+    private VehicleDTO assignedVehicle;
+    @JsonProperty("collection_amount")
+    private Double collectionAmount;
+    @JsonProperty("user_fare")
+    private FinalFareResponseDTO.User userFare;
 }
 
