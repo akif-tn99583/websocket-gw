@@ -21,7 +21,7 @@ public class WebSocketService {
             String durableQueue = "/queue/user." + username + destination.replace("/queue/", ".");
             Object snakeCasePayload = convertToSnakeCase(payload);
             messagingTemplate.convertAndSend(durableQueue, snakeCasePayload);
-            log.debug("Sent message to durable queue {} for user {}", durableQueue, username);
+            log.info("Sent message to durable queue {} for user {}", durableQueue, username);
         } catch (Exception e) {
             log.error("Failed to send message to durable queue {} for user {}", username, e);
         }

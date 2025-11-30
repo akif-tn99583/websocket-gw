@@ -20,5 +20,5 @@ server:
 
 stomp:
   relay:
-    host: ${STOMP_RELAY_HOST:192.168.61.163}
+    host: ${STOMP_RELAY_HOST:localhost}
     port: ${STOMP_RELAY_PORT:61613}
