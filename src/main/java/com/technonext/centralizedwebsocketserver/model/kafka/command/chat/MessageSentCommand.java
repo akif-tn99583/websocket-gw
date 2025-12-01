@@ -1,5 +1,6 @@
 package com.technonext.centralizedwebsocketserver.model.kafka.command.chat;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.technonext.centralizedwebsocketserver.model.enums.chat.MessageType;
 import lombok.*;
 
@@ -11,29 +12,40 @@ import java.time.Instant;
 @NoArgsConstructor
 @Builder
 public class MessageSentCommand {
-
+    @JsonProperty("trip_id")
     private String tripId;
 
-
+    @JsonProperty("sender_id")
     private String senderId;
 
+    @JsonProperty("receiver_id")
     private String receiverId;
 
-//    private String recipientToken;
-
+    @JsonProperty("message_type")
     private MessageType messageType; // TEXT, IMAGE, VOICE, TEMPLATE
 
+    @JsonProperty("message_template_pid")
     private String messageTemplatePid;
 
+    @JsonProperty("content")
     private String content;
 
-    private String fileName; // file.getOriginalFilename()
-    private String contentType; // file.getContentType()
-    private String file; //multipart file -> Base64 encoded file
+    @JsonProperty("file_name")
+    private String fileName;
 
+    @JsonProperty("content_type")
+    private String contentType;
+
+    @JsonProperty("file")
+    private String file; // Base64 encoded file
+
+    @JsonProperty("sent_at")
     private Instant sentAt;
 
+    @JsonProperty("delivered_at")
     private Instant deliveredAt;
+
+    @JsonProperty("read_at")
     private Instant readAt;
 }
 

@@ -1,30 +1,48 @@
 package com.technonext.centralizedwebsocketserver.kafka.producer.chat;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.technonext.centralizedwebsocketserver.constants.KafkaTopics;
 import com.technonext.centralizedwebsocketserver.model.kafka.command.chat.MessageSentCommand;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Service;
+
+import java.util.concurrent.CompletableFuture;
 
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class ChatPublisherService {
 
-    private final KafkaTemplate<String, String> kafkaTemplate;
-    private final ObjectMapper objectMapper;
+    private final KafkaTemplate<String, Object> kafkaTemplate;
 
+    /**
+     * Publish chat message command to Kafka
+     * This will be consumed by Chat Service
+     */
     public void publishChatMessage(MessageSentCommand command) {
         try {
-            String payload = objectMapper.writeValueAsString(command);
-            kafkaTemplate.send(KafkaTopics.Chat.CHAT_MESSAGE_COMMAND, payload);
-            log.info("Published chat message command for trip: {} from sender: {}",
-                    command.getTripId(), command.getSenderId());
+            log.info("Publishing chat message command to Kafka: trip={}, sender={}, receiver={}",
+                    command.getTripId(), command.getSenderId(), command.getReceiverId());
+
+            CompletableFuture<SendResult<String, Object>> future =
+                    kafkaTemplate.send(KafkaTopics.Chat.CHAT_MESSAGE_COMMAND, command);
+
+            future.whenComplete((result, ex) -> {
+                if (ex != null) {
+                    log.error("Failed to publish chat message command: trip={}, sender={}",
+                            command.getTripId(), command.getSenderId(), ex);
+                } else {
+                    log.debug("Successfully published chat message command: trip={}, offset={}",
+                            command.getTripId(), result.getRecordMetadata().offset());
+                }
+            });
+
         } catch (Exception e) {
-            log.error("Failed to publish chat message command for trip: {}",
-                    command.getTripId(), e);
+            log.error("Error publishing chat message command: trip={}, sender={}",
+                    command.getTripId(), command.getSenderId(), e);
+            throw new RuntimeException("Failed to publish chat message", e);
         }
     }
 }
