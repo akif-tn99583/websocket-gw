@@ -56,9 +56,9 @@ public final class KafkaTopics {
         private Chat() {}
 
         // WebSocket Service -> Chat Service (Commands)
-        public static final String CHAT_MESSAGE_COMMAND = "chat.messages.receive.events";
+        public static final String CHAT_MESSAGE_COMMAND = "chat.messages.sent.events";
 
         // Chat Service -> WebSocket Service (Events)
-        public static final String CHAT_MESSAGE_EVENT = "chat.messages.sent.events";
+        public static final String CHAT_MESSAGE_EVENT = "chat.messages.receive.events";
     }
 }
