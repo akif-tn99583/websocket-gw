@@ -1,15 +1,14 @@
 package com.technonext.centralizedwebsocketserver.model.kafka.event.tripTracker;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.technonext.centralizedwebsocketserver.model.dto.response.tripTracking.EtaResponse;
-import com.technonext.centralizedwebsocketserver.model.dto.response.tripTracking.FinalFareResponseDTO;
-import com.technonext.centralizedwebsocketserver.model.dto.response.tripTracking.PolylineResponseDTO;
-import com.technonext.centralizedwebsocketserver.model.dto.response.tripTracking.VehicleDTO;
+import com.technonext.centralizedwebsocketserver.model.dto.response.tripTracking.*;
 import com.technonext.centralizedwebsocketserver.model.enums.tripTracker.TripStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -28,10 +27,20 @@ public class TripTrackerStatusEvent {
     private String driverId;
     @JsonProperty("trip_status")
     private TripStatus tripStatus;
+
+    @JsonProperty("stoppage_order")
+    private Integer stoppageOrder;
+    @JsonProperty("next_stop")
+    private Integer nextStop;
+    @JsonProperty("pre_waiting_time")
+    private Integer preWaitingTime;
+    @JsonProperty("routes_name")
+    private List<RouteNameDTO> routesName;
+
     @JsonProperty("eta")
     private EtaResponse eta;
-    @JsonProperty("polyline")
-    private PolylineResponseDTO polyline;
+    @JsonProperty("eta_with_polyline")
+    private PolylineResponseDTO etaWithPolyline;
     @JsonProperty("assigned_vehicle")
     private VehicleDTO assignedVehicle;
     @JsonProperty("collection_amount")

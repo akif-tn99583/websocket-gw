@@ -16,9 +16,9 @@ public class EtaResponse {
     @JsonProperty("distance_unit")
     private String distanceUnit;
     @JsonProperty("pick_up_eta")
-    private Integer pickUpEta;
+    private Double pickUpEta;
     @JsonProperty("drop_off_eta")
-    private Integer dropOffEta;
+    private Double dropOffEta;
     @JsonProperty("pick_up_distance")
     private Double pickUpDistance;
     @JsonProperty("drop_off_distance")
