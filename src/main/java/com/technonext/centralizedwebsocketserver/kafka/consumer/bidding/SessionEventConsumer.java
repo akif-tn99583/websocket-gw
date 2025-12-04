@@ -4,7 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.technonext.centralizedwebsocketserver.constants.KafkaTopics;
 import com.technonext.centralizedwebsocketserver.model.kafka.event.bidding.SessionNotificationEvent;
-import com.technonext.centralizedwebsocketserver.service.WebSocketService;
+import com.technonext.centralizedwebsocketserver.service.socketSendingService.WebSocketService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;

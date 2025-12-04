@@ -1,7 +1,7 @@
 package com.technonext.centralizedwebsocketserver.controller;
 
 import com.technonext.centralizedwebsocketserver.model.dto.request.tripTracker.TripDirectionChangeRequest;
-import com.technonext.centralizedwebsocketserver.service.WebSocketService;
+import com.technonext.centralizedwebsocketserver.service.socketSendingService.WebSocketService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.messaging.handler.annotation.MessageMapping;

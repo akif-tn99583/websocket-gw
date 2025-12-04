@@ -15,6 +15,22 @@ spring:
       auto-offset-reset: earliest
       properties:
         spring.json.trusted.packages: "*"
+
+
+  cassandra:
+    contact-points: ${SPRING_CASSANDRA_HOST:localhost}
+    port: ${SPRING_CASSANDRA_PORT:9042}
+    username: ${SPRING_CASSANDRA_USERNAME:dbadmin}
+    password: ${SPRING_CASSANDRA_PASSWORD:password}
+    keyspace-name: ${SPRING_CASSANDRA_KEYSPACE:ws_keyspace}
+    local-datacenter: datacenter1
+    schema-action: CREATE_IF_NOT_EXISTS
+    request:
+      timeout: 5s
+    connection:
+      connect-timeout: 10s
+      init-query-timeout: 5s
+
 server:
   port: ${SPRING_SERVER_PORT:8094}
 
