@@ -8,6 +8,7 @@ import com.technonext.centralizedwebsocketserver.model.enums.socketTracingEnum.S
 import com.technonext.centralizedwebsocketserver.model.repository.socketDbRepository.SocketEventRepository;
 import com.technonext.centralizedwebsocketserver.model.repository.socketDbRepository.SocketSessionRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +19,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class SocketTracingService {
 
     private final SocketSessionRepository sessionRepo;
@@ -25,13 +27,22 @@ public class SocketTracingService {
     private final ObjectMapper objectMapper;
 
 
+// Enhanced handleConnect method for SocketTracingService.java
+// Replace the existing handleConnect method with this:
+
     public void handleConnect(String sessionId, StompHeaderAccessor accessor) {
+        // Extract userId from authenticated principal (set by WebSocketAuthInterceptor)
         String userId = accessor.getFirstNativeHeader("userId");
         String userType = accessor.getFirstNativeHeader("userType");
 
+        // If principal exists, use it (already authenticated)
+        if (accessor.getUser() != null) {
+            userId = accessor.getUser().getName(); // This is subjectId from DriverUserDetails
+        }
+
         SocketSession session = new SocketSession();
         session.setSessionId(sessionId);
-        session.setUserId(Objects.nonNull(userId) ? userId : UUID.randomUUID().toString()); //TODO: Place real data
+        session.setUserId(Objects.nonNull(userId) ? userId : "UNAUTHENTICATED"); // Should not happen now
         session.setUserType(userType);
         session.setConnectedAt(Instant.now());
         session.setLastActiveAt(Instant.now());
@@ -45,6 +56,8 @@ public class SocketTracingService {
         evt.setLoggedAt(Instant.now());
         evt.setEventType(SocketTracingEnum.CONNECTED);
         eventRepo.save(evt);
+
+        log.info("Socket session created: sessionId={}, userId={}, userType={}", sessionId, userId, userType);
     }
 
     public void handleDisconnect(String sessionId) {

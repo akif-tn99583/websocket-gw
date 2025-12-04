@@ -53,6 +53,23 @@ dependencies {
 
     implementation 'org.springframework.boot:spring-boot-starter-data-cassandra'
 
+
+    // Spring Security
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    implementation 'org.springframework.security:spring-security-messaging:6.2.1'
+
+    // JWT
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.3'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.3'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.3'
+
+    // Redis (for session validation - we'll set this up later)
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+
+    // Apache Commons Codec (for Base32 encoding in OTP/hashing - if needed)
+    implementation 'commons-codec:commons-codec:1.15'
+
 }
 
 tasks.named('test') {

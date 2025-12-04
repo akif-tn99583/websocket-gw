@@ -2,7 +2,7 @@ package com.technonext.centralizedwebsocketserver.kafka.consumer.bidding;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.technonext.centralizedwebsocketserver.constants.KafkaTopics;
+import com.technonext.centralizedwebsocketserver.constant.KafkaTopics;
 import com.technonext.centralizedwebsocketserver.model.kafka.event.bidding.SessionNotificationEvent;
 import com.technonext.centralizedwebsocketserver.service.socketSendingService.WebSocketService;
 import lombok.RequiredArgsConstructor;

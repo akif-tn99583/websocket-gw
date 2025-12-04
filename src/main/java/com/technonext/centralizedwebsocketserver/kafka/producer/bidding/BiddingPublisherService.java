@@ -1,6 +1,6 @@
 package com.technonext.centralizedwebsocketserver.kafka.producer.bidding;
 
-import com.technonext.centralizedwebsocketserver.constants.KafkaTopics;
+import com.technonext.centralizedwebsocketserver.constant.KafkaTopics;
 
 import com.technonext.centralizedwebsocketserver.model.kafka.command.bidding.BidActionCommand;
 import lombok.RequiredArgsConstructor;

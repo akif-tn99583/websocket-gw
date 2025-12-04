@@ -1,4 +1,4 @@
-package com.technonext.centralizedwebsocketserver.constants;
+package com.technonext.centralizedwebsocketserver.constant;
 
 public final class KafkaTopics {
 

@@ -1,6 +1,6 @@
 package com.technonext.centralizedwebsocketserver.kafka.producer.dae;
 
-import com.technonext.centralizedwebsocketserver.constants.KafkaTopics;
+import com.technonext.centralizedwebsocketserver.constant.KafkaTopics;
 import com.technonext.centralizedwebsocketserver.model.kafka.command.dae.DriverOnOffCommand;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

@@ -1,5 +1,6 @@
 package com.technonext.centralizedwebsocketserver.config;
 
+import com.technonext.centralizedwebsocketserver.interceptor.WebSocketAuthInterceptor;
 import com.technonext.centralizedwebsocketserver.interceptor.WebSocketInboundEventInterceptor;
 import com.technonext.centralizedwebsocketserver.interceptor.WebSocketOutboundInterceptor;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +23,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Value("${stomp.relay.port:61613}")
     private Integer relayPort;
 
+    // Interceptors - ORDER MATTERS!
+    private final WebSocketAuthInterceptor webSocketAuthInterceptor;  // ← NEW: Auth first
     private final WebSocketInboundEventInterceptor webSocketInboundEventInterceptor;
     private final WebSocketOutboundInterceptor webSocketOutboundInterceptor;
 
@@ -48,7 +51,11 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void configureClientInboundChannel(ChannelRegistration registration) {
-        registration.interceptors(webSocketInboundEventInterceptor);
+        // CRITICAL: Order matters - Auth MUST be first
+        registration.interceptors(
+                webSocketAuthInterceptor,              // 1. Authenticate & set principal
+                webSocketInboundEventInterceptor       // 2. Log events with authenticated userId
+        );
     }
 
     @Override

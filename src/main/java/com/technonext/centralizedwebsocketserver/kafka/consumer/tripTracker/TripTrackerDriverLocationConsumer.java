@@ -2,7 +2,7 @@ package com.technonext.centralizedwebsocketserver.kafka.consumer.tripTracker;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.technonext.centralizedwebsocketserver.constants.KafkaTopics;
+import com.technonext.centralizedwebsocketserver.constant.KafkaTopics;
 import com.technonext.centralizedwebsocketserver.model.enums.tripTracker.ParticipantEventType;
 import com.technonext.centralizedwebsocketserver.model.enums.tripTracker.ParticipantSource;
 import com.technonext.centralizedwebsocketserver.model.kafka.event.tripTracker.TripTrackerDriverLocationEvent;
