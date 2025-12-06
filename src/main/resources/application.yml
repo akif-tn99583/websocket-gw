@@ -20,5 +20,11 @@ server:
 
 stomp:
   relay:
-    host: ${STOMP_RELAY_HOST:192.168.61.163}
+    host: ${STOMP_RELAY_HOST:localhost}
     port: ${STOMP_RELAY_PORT:61613}
+
+
+# JWT Configuration
+jwt:
+  secret-key: r/gzhXlncdS3dD7QTigrhT/Phd0l8wNIF9nlnBmPt3kTjikdWAaXuYcmzxWfoRHW9Fi/Fb+dP2U6UGAJpP/Ewg==
+  access-token-expiration: 3600000      # 1 hour (in milliseconds)
