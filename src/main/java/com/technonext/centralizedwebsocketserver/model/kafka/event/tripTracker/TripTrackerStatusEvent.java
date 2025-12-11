@@ -47,5 +47,7 @@ public class TripTrackerStatusEvent {
     private Double collectionAmount;
     @JsonProperty("user_fare")
     private FinalFareResponseDTO.User userFare;
+    @JsonProperty("new_fare")
+    private Double newFare;
 }
 
