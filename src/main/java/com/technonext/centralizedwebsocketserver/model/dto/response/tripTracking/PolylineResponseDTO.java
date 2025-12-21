@@ -13,10 +13,24 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 public class PolylineResponseDTO {
+    @JsonProperty("time_unit")
+    private String timeUnit;
+
+    @JsonProperty("distance_unit")
+    private String distanceUnit;
+
+    @JsonProperty("duration")
+    private Double duration;
+
+    @JsonProperty("distance")
+    private Double distance;
+
     @JsonProperty("start_location")
     private Location startLocation;
+
     @JsonProperty("end_location")
     private Location endLocation;
+
     @JsonProperty("routes")
     private List<Route> routes;
 
@@ -25,31 +39,22 @@ public class PolylineResponseDTO {
     @NoArgsConstructor
     @Builder
     public static class Route {
+
         @JsonProperty("distance")
         private Double distance;
+
         @JsonProperty("duration")
         private Double duration;
+
         @JsonProperty("polyline")
         private String polyline;
-        @JsonProperty("segments")
-        private List<Segment> segments;
-    }
 
-    @Data
-    @AllArgsConstructor
-    @NoArgsConstructor
-    @Builder
-    public static class Segment {
         @JsonProperty("waypoint_order")
         private Integer waypointOrder;
-        @JsonProperty("distance")
-        private Double distance;
-        @JsonProperty("duration")
-        private Double duration;
-        @JsonProperty("polyline")
-        private String polyline;
+
         @JsonProperty("start_location")
         private Location startLocation;
+
         @JsonProperty("end_location")
         private Location endLocation;
     }
@@ -59,8 +64,10 @@ public class PolylineResponseDTO {
     @NoArgsConstructor
     @Builder
     public static class Location {
+
         @JsonProperty("latitude")
         private Double latitude;
+
         @JsonProperty("longitude")
         private Double longitude;
     }
