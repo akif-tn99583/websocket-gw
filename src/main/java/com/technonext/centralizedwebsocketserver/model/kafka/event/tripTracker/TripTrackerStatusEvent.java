@@ -27,6 +27,8 @@ public class TripTrackerStatusEvent {
     private String driverId;
     @JsonProperty("trip_status")
     private TripStatus tripStatus;
+    @JsonProperty("sub_trip_status")
+    private String subTripStatus;
 
     @JsonProperty("stoppage_order")
     private Integer stoppageOrder;
