@@ -1,6 +1,7 @@
 package com.technonext.centralizedwebsocketserver.model.kafka.event.tripTracker;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.technonext.centralizedwebsocketserver.model.dto.response.tripTracking.UserDetailsResponse;
 import com.technonext.centralizedwebsocketserver.model.dto.response.tripTracking.*;
 import com.technonext.centralizedwebsocketserver.model.enums.tripTracker.TripStatus;
 import lombok.AllArgsConstructor;
@@ -53,5 +54,9 @@ public class TripTrackerStatusEvent {
     private Double newFare;
     @JsonProperty("final_agreed_fare")
     private Double finalAgreedFare;
+    @JsonProperty("locations")
+    private List<TripTrackerLocationDTO> locations;
+    @JsonProperty("user_info")
+    private UserDetailsResponse userInfo;
 }
 
