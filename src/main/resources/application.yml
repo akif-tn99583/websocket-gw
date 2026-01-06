@@ -5,7 +5,7 @@ spring:
     active: dev
 
   rabbitmq:
-    host: ${STOMP_RELAY_HOST:localhost}
+    host: ${STOMP_RELAY_HOST:192.168.169.235}
     port: 5672  # AMQP port (different from STOMP 61613)
     username: guest
     password: guest
@@ -43,5 +43,5 @@ server:
 
 stomp:
   relay:
-    host: ${STOMP_RELAY_HOST:localhost}
+    host: ${STOMP_RELAY_HOST:192.168.169.235}
     port: ${STOMP_RELAY_PORT:61613}
