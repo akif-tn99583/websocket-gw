@@ -3,6 +3,13 @@ spring:
         name: web_socket_service
   profiles:
     active: dev
+
+  rabbitmq:
+    host: ${STOMP_RELAY_HOST:192.168.61.163}
+    port: 5672  # AMQP port (different from STOMP 61613)
+    username: guest
+    password: guest
+
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_HOST:localhost}:${SPRING_KAFKA_PORT:9092}
     producer:
