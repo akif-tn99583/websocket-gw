@@ -19,7 +19,7 @@ public class SessionEventConsumer {
 
     private final WebSocketService webSocketService;
     private final ObjectMapper objectMapper;
-    private final RabbitQueueManager rabbitQueueManager;  // NEW
+    private final RabbitQueueManager rabbitQueueManager;
 
     @KafkaListener(topics = KafkaTopics.Bidding.WEBSOCKET_SESSION_EVENTS)
     public void handleSessionEvent(@Payload String eventJson) throws JsonProcessingException {
