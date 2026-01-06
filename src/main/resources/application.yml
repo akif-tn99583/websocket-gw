@@ -5,7 +5,7 @@ spring:
     active: dev
 
   rabbitmq:
-    host: ${STOMP_RELAY_HOST:192.168.61.163}
+    host: ${STOMP_RELAY_HOST:localhost}
     port: 5672  # AMQP port (different from STOMP 61613)
     username: guest
     password: guest
@@ -25,10 +25,10 @@ spring:
 
 
   cassandra:
-    contact-points: ${SPRING_CASSANDRA_HOST:localhost}
+    contact-points: ${SPRING_CASSANDRA_HOST:192.168.169.235}
     port: ${SPRING_CASSANDRA_PORT:9042}
     username: ${SPRING_CASSANDRA_USERNAME:dbadmin}
-    password: ${SPRING_CASSANDRA_PASSWORD:password}
+    password: ${SPRING_CASSANDRA_PASSWORD:#CasndraDb@dm!nL0v3#}
     keyspace-name: ${SPRING_CASSANDRA_KEYSPACE:ws_keyspace}
     local-datacenter: ${SPRING_CASSANDRA_DATACENTER_NAME:datacenter1}
     schema-action: CREATE_IF_NOT_EXISTS
@@ -43,5 +43,5 @@ server:
 
 stomp:
   relay:
-    host: ${STOMP_RELAY_HOST:192.168.61.163}
+    host: ${STOMP_RELAY_HOST:localhost}
     port: ${STOMP_RELAY_PORT:61613}
