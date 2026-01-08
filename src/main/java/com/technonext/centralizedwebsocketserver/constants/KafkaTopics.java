@@ -48,4 +48,17 @@ public final class KafkaTopics {
         //Location Receiver Service -> WebSocket Service (Events)
         public static final String TRIP_TRACKER_DRIVER_LOCATION_EVENTS = "ridesharing.websocket.trip.driver.location.events";
     }
+
+    /**
+     * Topics for Chat domain (WebSocket Service ↔ Chat Service)
+     */
+    public static final class Chat {
+        private Chat() {}
+
+        // WebSocket Service -> Chat Service (Commands)
+        public static final String CHAT_MESSAGE_COMMAND = "chat.messages.sent.events";
+
+        // Chat Service -> WebSocket Service (Events)
+        public static final String CHAT_MESSAGE_EVENT = "chat.messages.receive.events";
+    }
 }
