@@ -11,7 +11,7 @@ spring:
     password: guest
 
   kafka:
-    bootstrap-servers: ${SPRING_KAFKA_HOST:localhost}:${SPRING_KAFKA_PORT:9092}
+    bootstrap-servers: ${SPRING_KAFKA_HOST:192.168.169.235}:${SPRING_KAFKA_PORT:9092}
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer

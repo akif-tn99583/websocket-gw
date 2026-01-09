@@ -31,7 +31,7 @@ public class WebSocketService {
         try {
             Object snakeCasePayload = convertToSnakeCase(payload);
             messagingTemplate.convertAndSend(destination, snakeCasePayload);
-            log.debug("Sent message to topic {}", destination);
+            log.info("Sent message to topic {}", destination);
         } catch (Exception e) {
             log.error("Failed to send message to topic {}", destination, e);
         }
