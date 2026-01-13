@@ -47,7 +47,8 @@ public class TripTrackerEventConsumer {
     }
 
     private boolean shouldPurgeQueue(TripStatus tripStatus) {
-        return TripStatus.CASH_COLLECTED.equals(tripStatus);
+        return  TripStatus.CANCELLED.equals(tripStatus) ||
+                TripStatus.CASH_COLLECTED.equals(tripStatus);
     }
 
 }

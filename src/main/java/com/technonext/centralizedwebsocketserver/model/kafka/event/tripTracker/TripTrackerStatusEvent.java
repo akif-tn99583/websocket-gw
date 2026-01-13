@@ -58,5 +58,7 @@ public class TripTrackerStatusEvent {
     private List<TripTrackerLocationDTO> locations;
     @JsonProperty("user_info")
     private UserDetailsResponse userInfo;
+    @JsonProperty("driver_info")
+    private DriverInfo driverInfo;
 }
 
