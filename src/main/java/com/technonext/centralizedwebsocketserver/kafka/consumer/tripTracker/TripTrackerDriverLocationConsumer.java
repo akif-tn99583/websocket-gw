@@ -34,7 +34,7 @@ public class TripTrackerDriverLocationConsumer {
 
             if (tripId != null) {
                 webSocketService.sendToTopic(
-                        "/topic/trip." + tripId + ".location",
+                        "/topic/trip." + tripTrackerDriverLocationEvent.getParticipantId() + ".location",
                         tripTrackerDriverLocationEvent
                 );
             } else {
