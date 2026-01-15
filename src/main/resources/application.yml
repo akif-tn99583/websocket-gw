@@ -1,14 +1,14 @@
 spring:
   application:
-        name: web_socket_service
+    name: web_socket_service
   profiles:
     active: dev
 
   rabbitmq:
-    host: ${STOMP_RELAY_HOST:192.168.169.235}
+    host: ${STOMP_RELAY_HOST:192.168.169.33}
     port: 5672  # AMQP port (different from STOMP 61613)
-    username: guest
-    password: guest
+    username: ${STOMP_RELAY_CLIENT_USER:admin}
+    password: ${STOMP_RELAY_CLIENT_PASSCODE:rabbit_mq}
 
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_HOST:localhost}:${SPRING_KAFKA_PORT:9092}
@@ -43,5 +43,9 @@ server:
 
 stomp:
   relay:
-    host: ${STOMP_RELAY_HOST:192.168.169.235}
+    host: ${STOMP_RELAY_HOST:192.168.169.33}
     port: ${STOMP_RELAY_PORT:61613}
+    client-user: ${STOMP_RELAY_CLIENT_USER:admin}
+    client-passcode: ${STOMP_RELAY_CLIENT_PASSCODE:rabbit_mq}
+    system-user: ${STOMP_RELAY_SYSTEM_USER:admin}
+    system-passcode: ${STOMP_RELAY_SYSTEM_PASSCODE:rabbit_mq}

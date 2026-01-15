@@ -22,6 +22,18 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Value("${stomp.relay.port:61613}")
     private Integer relayPort;
 
+    @Value("${stomp.relay.client-user:guest}")
+    private String clientLogin;
+
+    @Value("${stomp.relay.client-passcode:guest}")
+    private String clientPasscode;
+
+    @Value("${stomp.relay.system-user:guest}")
+    private String systemLogin;
+
+    @Value("${stomp.relay.system-passcode:guest}")
+    private String systemPasscode;
+
     private final WebSocketInboundEventInterceptor webSocketInboundEventInterceptor;
     private final WebSocketOutboundInterceptor webSocketOutboundInterceptor;
 
@@ -32,10 +44,10 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         config.enableStompBrokerRelay("/topic", "/queue")
                 .setRelayHost(relayHost)
                 .setRelayPort(relayPort)
-                .setClientLogin("guest")
-                .setClientPasscode("guest")
-                .setSystemLogin("guest")
-                .setSystemPasscode("guest");
+                .setClientLogin(clientLogin)
+                .setClientPasscode(clientPasscode)
+                .setSystemLogin(systemLogin)
+                .setSystemPasscode(systemPasscode);
         config.setApplicationDestinationPrefixes("/app");
         //config.setUserDestinationPrefix("/user"); // required for convertAndSendToUser
     }
