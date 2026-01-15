@@ -1,8 +1,15 @@
 spring:
   application:
-        name: web_socket_service
+    name: web_socket_service
   profiles:
     active: staging
+
+  rabbitmq:
+    host: ${STOMP_RELAY_HOST:192.168.169.33}
+    port: 5672  # AMQP port (different from STOMP 61613)
+    username: ${STOMP_RELAY_CLIENT_USER:admin}
+    password: ${STOMP_RELAY_CLIENT_PASSCODE:rabbit_mq}
+
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_HOST:localhost}:${SPRING_KAFKA_PORT:9092}
     producer:
@@ -15,10 +22,30 @@ spring:
       auto-offset-reset: earliest
       properties:
         spring.json.trusted.packages: "*"
+
+
+  cassandra:
+    contact-points: ${SPRING_CASSANDRA_HOST:192.168.169.235}
+    port: ${SPRING_CASSANDRA_PORT:9042}
+    username: ${SPRING_CASSANDRA_USERNAME:dbadmin}
+    password: ${SPRING_CASSANDRA_PASSWORD:#CasndraDb@dm!nL0v3#}
+    keyspace-name: ${SPRING_CASSANDRA_KEYSPACE:ws_keyspace}
+    local-datacenter: ${SPRING_CASSANDRA_DATACENTER:datacenter1}
+    schema-action: CREATE_IF_NOT_EXISTS
+    request:
+      timeout: 5s
+    connection:
+      connect-timeout: 10s
+      init-query-timeout: 5s
+
 server:
   port: ${SPRING_SERVER_PORT:8094}
 
 stomp:
   relay:
-    host: ${STOMP_RELAY_HOST:192.168.61.163}
+    host: ${STOMP_RELAY_HOST:192.168.169.33}
     port: ${STOMP_RELAY_PORT:61613}
+    client-user: ${STOMP_RELAY_CLIENT_USER:admin}
+    client-passcode: ${STOMP_RELAY_CLIENT_PASSCODE:rabbit_mq}
+    system-user: ${STOMP_RELAY_SYSTEM_USER:admin}
+    system-passcode: ${STOMP_RELAY_SYSTEM_PASSCODE:rabbit_mq}

@@ -12,5 +12,6 @@ public enum TripStatus {
     @JsonProperty("end") END,
     @JsonProperty("cancelled") CANCELLED,
     @JsonProperty("cash_collected") CASH_COLLECTED,
+    @JsonProperty("destination_update") DESTINATION_UPDATED
 
 }

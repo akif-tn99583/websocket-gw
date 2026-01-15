@@ -51,6 +51,9 @@ dependencies {
     implementation 'io.projectreactor.netty:reactor-netty'
     implementation 'io.netty:netty-all'
 
+    implementation 'org.springframework.boot:spring-boot-starter-data-cassandra'
+
+    implementation 'org.springframework.boot:spring-boot-starter-amqp'
 
 }
 

@@ -20,6 +20,6 @@ public class TripDirectionChangeRequest {
     private String driverId;
     @JsonProperty("eta")
     private EtaResponse eta;
-    @JsonProperty("polyline")
-    private PolylineResponseDTO polyline;
+    @JsonProperty("eta_with_polyline")
+    private PolylineResponseDTO etaWithPolyline;
 }

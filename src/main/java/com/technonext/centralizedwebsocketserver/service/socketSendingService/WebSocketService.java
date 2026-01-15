@@ -1,4 +1,4 @@
-package com.technonext.centralizedwebsocketserver.service;
+package com.technonext.centralizedwebsocketserver.service.socketSendingService;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;

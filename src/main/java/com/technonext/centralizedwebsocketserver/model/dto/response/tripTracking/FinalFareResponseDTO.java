@@ -1,5 +1,6 @@
 package com.technonext.centralizedwebsocketserver.model.dto.response.tripTracking;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -11,10 +12,11 @@ import java.util.List;
 
 
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class FinalFareResponseDTO {
+
     @JsonProperty("collection_amount")
     private Double collectionAmount;
 
@@ -36,13 +38,13 @@ public class FinalFareResponseDTO {
     @AllArgsConstructor
     public static class Driver {
         @JsonProperty("collection")
-        private Section collection;
+        private DriverSection collection;
 
         @JsonProperty("earnings")
-        private Section earnings;
+        private DriverSection earnings;
 
         @JsonProperty("final_calculation")
-        private Section finalCalculation;
+        private DriverSection finalCalculation;
     }
 
     @Data
@@ -51,14 +53,15 @@ public class FinalFareResponseDTO {
     @AllArgsConstructor
     public static class User {
         @JsonProperty("fare_breakdown")
-        private Section fareBreakdown;
+        private UserSection fareBreakdown;
     }
 
     @Data
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
-    public static class Section {
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public static class DriverSection {
         @JsonProperty("title")
         private String title;
 
@@ -73,11 +76,37 @@ public class FinalFareResponseDTO {
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public static class UserSection {
+        @JsonProperty("title")
+        private String title;
+
+        @JsonProperty("final_pay")
+        private Item finalPay;
+
+        @JsonProperty("items")
+        private List<Item> items;
+
+        @JsonProperty("subtotal")
+        private Item subtotal;
+
+        @JsonProperty("adjustments")
+        private List<Item> adjustments;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class Item {
+        @JsonProperty("key")
+        private String key;
+
         @JsonProperty("label")
         private String label;
 
         @JsonProperty("amount")
         private BigDecimal amount;
     }
+
 }
